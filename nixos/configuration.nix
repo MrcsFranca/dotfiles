@@ -88,16 +88,8 @@ in {
     autoRepeatInterval = 35;
 
     windowManager.qtile.enable = true;
-    videoDrivers = ["nvidia"];
+    # videoDrivers = ["nvidia"];
   };
-
-  # to solve the qtile problem
-  services.xserver.windowManager.qtile.package = pkgs.python3.pkgs.qtile.override (old: {
-    buildPythonPackage = argsFn:
-      old.buildPythonPackage (
-        finalAttrs: (argsFn finalAttrs) // {doCheck = false;}
-      );
-  });
 
   # autolock in suspend mode with xserver
   programs.xss-lock = {
@@ -110,29 +102,35 @@ in {
     time = 15;
   };
 
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
+  # to solve the qtile problem
+  services.xserver.windowManager.qtile.package = pkgs.python3.pkgs.qtile.override (old: {
+    buildPythonPackage = argsFn:
+      old.buildPythonPackage (
+        finalAttrs: (argsFn finalAttrs) // {doCheck = false;}
+      );
+  });
 
-  hardware.nvidia = {
-    modesetting.enable = true;
-    open = false;
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-    # ppowerManagement
-    powerManagement.enable = true;
-    powerManagement.finegrained = false;
-  };
+  #hardware.graphics = {
+  #  enable = true;
+  #  enable32Bit = true;
+  #};
+
+  #hardware.nvidia = {
+  #  modesetting.enable = true;
+  #  open = false;
+  #  nvidiaSettings = true;
+  #  package = config.boot.kernelPackages.nvidiaPackages.stable;
+  # ppowerManagement
+  #  powerManagement.enable = true;
+  #  powerManagement.finegrained = false;
+  #};
 
   # powerManagement notebook
-  # services.upower.enable = true;
-  #services.logind = {
-  #  extraConfig = ''
-  #    HandleLidSwitch=suspend
-  #    HandlePowerKey=suspend
-  #  '';
-  #};
+  services.upower.enable = true;
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandlePowerKey = "suspend";
+  };
 
   users.users.marcos = {
     isNormalUser = true;

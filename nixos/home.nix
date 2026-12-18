@@ -115,6 +115,9 @@ in {
     unzip
     alejandra
     ripgrep
+    nodejs_latest
+    dbeaver-bin
+    insomnia
     # qt configuration for some GUI
     libsForQt5.qtstyleplugin-kvantum
     qt6Packages.qtstyleplugin-kvantum
